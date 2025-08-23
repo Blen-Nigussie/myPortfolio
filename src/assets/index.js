@@ -30,7 +30,7 @@ import carrent from "./carrent.png";
 import comingsoon from "./comingsoon.png";
 import tripguide from "./tripguide.png";
 import recipe from './recipe1.png'
-
+import video from './video.png'
 export {
   logo,
   backend,
@@ -60,5 +60,5 @@ export {
   carrent,
   comingsoon,
   tripguide,
-  recipe
-};
+  recipe,
+  video};
