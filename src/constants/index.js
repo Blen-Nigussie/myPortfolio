@@ -274,6 +274,7 @@ const projects = [
     ],
     image: carrent,
     source_code_link: "https://storytellerb.netlify.app/",
+    video_link:""
   },
   {
     name: "Enbla recipe sharing",
@@ -294,7 +295,8 @@ const projects = [
       },
     ],
     image:  recipe,
-    source_code_link: "https://drive.google.com/file/d/1zPuPigV3dQcrXsT5EmdSf1gzwy1yhlit/view",
+    source_code_link: "https://github.com/Blen-Nigussie/Recipe-sharing-app",
+    video_link:"https://drive.google.com/file/d/1zPuPigV3dQcrXsT5EmdSf1gzwy1yhlit/view"
   },
 ];
 
