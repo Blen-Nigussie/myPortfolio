@@ -29,6 +29,7 @@ import tesla from "./company/tesla.png";
 import carrent from "./carrent.png";
 import comingsoon from "./comingsoon.png";
 import tripguide from "./tripguide.png";
+import recipe from './recipe1.png'
 
 export {
   logo,
@@ -59,4 +60,5 @@ export {
   carrent,
   comingsoon,
   tripguide,
+  recipe
 };

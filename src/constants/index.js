@@ -15,7 +15,7 @@ import {
    git,
   figma,
   carrent,
-  comingsoon,
+  recipe,
 
 } from "../assets";
 
@@ -276,9 +276,9 @@ const projects = [
     source_code_link: "https://storytellerb.netlify.app/",
   },
   {
-    name: "JobIT",
+    name: "Enbla recipe sharing",
     description:
-      "Web application that enables users to search for job openings, view estimated salary ranges for positions, and locate available jobs based on their current location.",
+      "Web application that enables users to Get Recipes, Add there own recipes, and give the whole access to their recipes",
     tags: [
       {
         name: "react",
@@ -293,8 +293,8 @@ const projects = [
         color: "pink-text-gradient",
       },
     ],
-    image: comingsoon,
-    source_code_link: "",
+    image:  recipe,
+    source_code_link: "https://drive.google.com/file/d/1zPuPigV3dQcrXsT5EmdSf1gzwy1yhlit/view",
   },
 ];
 
