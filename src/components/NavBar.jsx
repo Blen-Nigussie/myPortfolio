@@ -66,7 +66,7 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#090612]/80 backdrop-blur-md border-b border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex justify-between items-center py-4 mx-auto">
+        <div className="flex justify-between items-center gap-4 py-4 mx-auto">
           <a href="#hero" className="flex-shrink-0 text-neutral-400 font-bold text-xl hover:text-white transition-colors">
             <img src={logo} alt="Blen | Nigussie Logo" className="nav-logo-img w-16 md:w-20 h-auto" />
           </a>
@@ -103,8 +103,11 @@ const Navbar = () => {
             </button>
           </div>
 
-          <nav className="md:flex hidden items-center gap-4 lg:gap-6">
+          <nav className="md:flex hidden items-center justify-center">
             <NavItems />
+          </nav>
+
+          <div className="md:flex hidden items-center gap-2.5 flex-shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -125,7 +128,7 @@ const Navbar = () => {
                 Ctrl K
               </kbd>
             </button>
-          </nav>
+          </div>
         </div>
       </div>
 
