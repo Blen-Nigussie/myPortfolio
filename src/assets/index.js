@@ -20,6 +20,11 @@ import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
+import python from "./tech/python.svg";
+import ml from "./tech/ml.svg";
+import dotnet from "./tech/dotnet.svg";
+import angular from "./tech/angular.svg";
+import n8n from "./tech/n8n.svg";
 
 import meta from "./company/meta.png";
 import shopify from "./company/shopify.png";
@@ -31,6 +36,7 @@ import comingsoon from "./comingsoon.png";
 import tripguide from "./tripguide.png";
 import recipe from './recipe1.png'
 import video from './video.png'
+import eheteCover from './ehete-cover.svg'
 export {
   logo,
   backend,
@@ -53,6 +59,11 @@ export {
   tailwind,
   typescript,
   threejs,
+  python,
+  ml,
+  dotnet,
+  angular,
+  n8n,
   meta,
   shopify,
   starbucks,
@@ -61,4 +72,6 @@ export {
   comingsoon,
   tripguide,
   recipe,
-  video};
+  video,
+  eheteCover,
+};

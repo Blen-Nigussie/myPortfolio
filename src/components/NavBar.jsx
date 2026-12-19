@@ -39,36 +39,57 @@ const Navbar = () => {
   }, [isOpen]); // Re-run effect if isOpen changes
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/90">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-center py-5 mx-auto c-space">
-          <a href="/" className="text-neutral-400 font-bold text-xl hover:text-white transition-colors">
-            <img src={logo} alt="Blen | Nigussie Logo" className="w-20 h-auto" />
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#090612]/80 backdrop-blur-md border-b border-white/[0.08]">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="flex justify-between items-center py-4 mx-auto">
+          <a href="#hero" className="flex-shrink-0 text-neutral-400 font-bold text-xl hover:text-white transition-colors">
+            <img src={logo} alt="Blen | Nigussie Logo" className="w-16 md:w-20 h-auto" />
           </a>
 
-          <button
-            onClick={toggleMenu}
-            className="text-neutral-400 hover:text-white focus:outline-none sm:hidden flex"
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
-          >
-            <img
-              src={isOpen ? close : menu}
-              alt={isOpen ? 'Close menu' : 'Open menu'}
-              className="w-6 h-6"
-            />
-          </button>
+          <div className="flex items-center gap-3 md:hidden">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/[0.05] text-xs text-[#c084fc] font-mono cursor-pointer"
+              aria-label="Quick Jump"
+            >
+              ⌘K
+            </button>
+            <button
+              onClick={toggleMenu}
+              className="text-neutral-400 hover:text-white focus:outline-none flex cursor-pointer"
+              aria-label="Toggle menu"
+              aria-expanded={isOpen}
+            >
+              <img
+                src={isOpen ? close : menu}
+                alt={isOpen ? 'Close menu' : 'Open menu'}
+                className="w-6 h-6"
+              />
+            </button>
+          </div>
 
-          <nav className="sm:flex hidden">
+          <nav className="md:flex hidden items-center gap-4 lg:gap-6">
             <NavItems />
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#c084fc]/30 bg-[#9933ff]/10 hover:bg-[#9933ff]/20 text-xs text-[#e9d5ff] hover:text-white transition-colors cursor-pointer whitespace-nowrap flex-shrink-0"
+              title="Quick jump (Ctrl+K)"
+            >
+              <span>Quick Jump</span>
+              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-white/10 text-[#c084fc] font-mono">
+                Ctrl K
+              </kbd>
+            </button>
           </nav>
         </div>
       </div>
 
       <div
-        className={`nav-sidebar transition-max-height duration-300 ease-in-out ${
-          isOpen ? 'max-h-screen' : 'max-h-0'
-        } overflow-hidden sm:hidden`}
+        className={`nav-sidebar transition-all duration-300 ease-in-out ${
+          isOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+        } overflow-hidden md:hidden`}
       >
         <nav className="p-5">
           <NavItems onClick={closeMenu} />

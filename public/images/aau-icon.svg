@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="capGrad" x1="8" y1="14" x2="56" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="55%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+  </defs>
+  <!-- Graduation cap top diamond -->
+  <path d="M32 14 8 25l24 11 24-11-24-11Z" fill="url(#capGrad)" fill-opacity="0.22" stroke="url(#capGrad)" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Cap base -->
+  <path d="M18 30.5V41c0 4 6.3 8 14 8s14-4 14-8V30.5" stroke="#e9d5ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tassel -->
+  <path d="M52 27v13" stroke="#f472b6" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="52" cy="42.5" r="2.5" fill="#f472b6"/>
+</svg>
