@@ -161,7 +161,7 @@ const Certificates = () => {
             </div>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {filteredCertificates.map((item, index) => {
               const isHackathon = item.type === "hackathon";
               return (
@@ -176,94 +176,65 @@ const Certificates = () => {
                       : "from-[#9933ff]/55 via-white/10 to-[#7dd3fc]/40"
                   } hover:shadow-[0_16px_42px_rgba(153,51,255,0.22)] transition-all duration-300 hover:-translate-y-1`}
                 >
-                  <div className="flex flex-col h-full rounded-2xl bg-gradient-to-br from-[#1b1230]/90 via-[#131022]/90 to-[#181226]/90 backdrop-blur-md overflow-hidden">
-                    {item.image ? (
-                      <button
-                        type="button"
-                        onClick={() => setPreviewItem(item)}
-                        className="w-full h-44 bg-[#120d1f] overflow-hidden cursor-zoom-in border-b border-white/10"
-                        aria-label={`Preview ${item.title}`}
+                  <div className="flex flex-col h-full rounded-2xl bg-gradient-to-br from-[#1b1230]/90 via-[#131022]/90 to-[#181226]/90 backdrop-blur-md p-4">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+                          isHackathon
+                            ? "bg-[#ec4899]/15 border-[#f472b6]/30"
+                            : "bg-[#9933ff]/15 border-[#c084fc]/30"
+                        }`}
                       >
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
-                        />
-                      </button>
-                    ) : (
-                      <div className="w-full h-24 px-5 flex items-center justify-between bg-gradient-to-br from-[#231542] to-[#131022] border-b border-white/10">
-                        <div
-                          className={`w-11 h-11 rounded-xl flex items-center justify-center ${
-                            isHackathon ? "bg-[#ec4899]/20" : "bg-[#9933ff]/20"
-                          }`}
-                        >
-                          <AwardIcon isHackathon={isHackathon} />
-                        </div>
-                        <span
-                          className={`text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full ${
-                            isHackathon
-                              ? "bg-[#ec4899]/20 text-[#f9a8d4]"
-                              : "bg-[#9933ff]/20 text-[#d8b4fe]"
-                          }`}
-                        >
-                          {isHackathon ? "Hackathon" : "Certificate"}
-                        </span>
+                        <AwardIcon isHackathon={isHackathon} />
                       </div>
+                      <span
+                        className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                          isHackathon
+                            ? "bg-[#ec4899]/15 border-[#f472b6]/30 text-[#f9a8d4]"
+                            : "bg-[#9933ff]/15 border-[#c084fc]/30 text-[#d8b4fe]"
+                        }`}
+                      >
+                        {isHackathon ? "Hackathon" : "Certificate"}
+                      </span>
+                    </div>
+
+                    <h3 className="text-sm sm:text-base font-bold text-white leading-snug group-hover:text-[#e9d5ff] transition-colors line-clamp-2">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[#839CB5] truncate">
+                      {item.issuer}
+                      {item.date ? ` · ${item.date}` : ""}
+                    </p>
+
+                    {item.description && (
+                      <p className="mt-2 text-xs leading-relaxed text-[#aaa6c3] line-clamp-2">
+                        {item.description}
+                      </p>
                     )}
 
-                    <div className="p-4 flex-1 flex flex-col">
-                      {item.image && (
-                        <span
-                          className={`w-fit mb-2 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
-                            isHackathon
-                              ? "bg-[#ec4899]/15 border-[#f472b6]/30 text-[#f9a8d4]"
-                              : "bg-[#9933ff]/15 border-[#c084fc]/30 text-[#d8b4fe]"
-                          }`}
-                        >
-                          {isHackathon ? "Hackathon" : "Certificate"}
-                        </span>
-                      )}
-
-                      <h3 className="text-base sm:text-lg font-bold text-white leading-snug group-hover:text-[#e9d5ff] transition-colors">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-xs sm:text-sm text-[#839CB5]">
-                        {item.issuer}
-                        {item.date ? ` · ${item.date}` : ""}
-                      </p>
-
-                      {item.description && (
-                        <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#aaa6c3] line-clamp-3">
-                          {item.description}
-                        </p>
-                      )}
-
-                      {item.skills && item.skills.length > 0 && (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {item.skills.map((skill) => (
-                            <span
-                              key={skill}
-                              className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-white-50"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {item.credentialUrl && (
-                        <div className="mt-auto pt-3.5">
+                    {(item.credentialUrl || item.image) && (
+                      <div className="mt-auto pt-3 flex items-center justify-between gap-2">
+                        {item.credentialUrl && (
                           <a
                             href={item.credentialUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#c084fc] hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#c084fc] hover:text-white transition-colors"
                           >
                             View Credential →
                           </a>
-                        </div>
-                      )}
-                    </div>
+                        )}
+                        {item.image && (
+                          <button
+                            type="button"
+                            onClick={() => setPreviewItem(item)}
+                            className="text-xs font-medium text-[#839CB5] hover:text-white transition-colors cursor-pointer"
+                          >
+                            Preview
+                          </button>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </motion.article>
               );
