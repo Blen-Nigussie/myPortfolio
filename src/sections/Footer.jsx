@@ -14,7 +14,7 @@ const Footer = () => {
           {socialImgs.map((socialImg, index) => {
             const hasLink = Boolean(socialImg.link);
             const iconClass =
-              "w-10 h-10 rounded-xl border border-white/10 bg-[#181228]/90 hover:border-[#c084fc]/50 hover:bg-[#9933ff]/20 flex items-center justify-center transition-all";
+              "footer-social-btn w-10 h-10 rounded-xl border border-white/10 bg-[#181228]/90 hover:border-[#c084fc]/50 hover:bg-[#9933ff]/20 flex items-center justify-center transition-all";
 
             return hasLink ? (
               <a

@@ -9,6 +9,7 @@ const ACTIONS = [
   { label: "Tech Stack", section: "Navigate", href: "#skills", hint: "3D skills & tools" },
   { label: "Certificates", section: "Navigate", href: "#certificates", hint: "Awards & hackathons" },
   { label: "Contact Form", section: "Navigate", href: "#contact", hint: "Send a message" },
+  { label: "Toggle Dark / Light Mode", section: "Theme", action: "toggle-theme", hint: "Switch appearance" },
 ];
 
 const CommandPalette = () => {
@@ -48,6 +49,10 @@ const CommandPalette = () => {
   const handleSelect = (action) => {
     setOpen(false);
     setQuery("");
+    if (action.action === "toggle-theme") {
+      window.dispatchEvent(new Event("toggle-theme"));
+      return;
+    }
     if (action.external) {
       window.open(action.href, "_blank", "noopener,noreferrer");
       return;

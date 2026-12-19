@@ -290,24 +290,19 @@ const expLogos = [
 
 const socialImgs = [
   {
-    name: "insta",
-    imgPath: "/images/insta.png",
-    link :""
-  },
-  {
-    name: "fb",
-    imgPath: "/images/fb.png",
-    link:""
-  },
-  {
-    name: "x",
-    imgPath: "/images/x.png",
-    link:""
-  },
-  {
     name: "linkedin",
     imgPath: "/images/linkedin.png",
-    link:""
+    link: "https://www.linkedin.com/public-profile/settings/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3Bh3DxjW0hRPen9mgBWoVDIg%3D%3D",
+  },
+  {
+    name: "github",
+    imgPath: "/images/github.png",
+    link: "https://github.com/Blen-Nigussie",
+  },
+  {
+    name: "insta",
+    imgPath: "/images/insta.png",
+    link: "https://www.instagram.com/yewbdar.8546104/",
   },
 ];
 const projects = [

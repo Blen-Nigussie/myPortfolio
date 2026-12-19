@@ -16,9 +16,34 @@ const NavItems = ({ onClick = () => {} }) => (
   </ul>
 );
 
+const ThemeIcon = ({ isDark }) =>
+  isDark ? (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+  ) : (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  );
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'dark');
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const onToggle = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    window.addEventListener('toggle-theme', onToggle);
+    return () => window.removeEventListener('toggle-theme', onToggle);
+  }, []);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
 
@@ -43,10 +68,19 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex justify-between items-center py-4 mx-auto">
           <a href="#hero" className="flex-shrink-0 text-neutral-400 font-bold text-xl hover:text-white transition-colors">
-            <img src={logo} alt="Blen | Nigussie Logo" className="w-16 md:w-20 h-auto" />
+            <img src={logo} alt="Blen | Nigussie Logo" className="nav-logo-img w-16 md:w-20 h-auto" />
           </a>
 
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-2.5 md:hidden">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/15 bg-white/[0.05] text-[#c084fc] cursor-pointer"
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              <ThemeIcon isDark={theme === 'dark'} />
+            </button>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
@@ -71,6 +105,15 @@ const Navbar = () => {
 
           <nav className="md:flex hidden items-center gap-4 lg:gap-6">
             <NavItems />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] text-[#e9d5ff] hover:text-white transition-colors cursor-pointer flex-shrink-0"
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            >
+              <ThemeIcon isDark={theme === 'dark'} />
+            </button>
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
