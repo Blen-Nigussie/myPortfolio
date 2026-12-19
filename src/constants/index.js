@@ -292,7 +292,7 @@ const socialImgs = [
   {
     name: "linkedin",
     imgPath: "/images/linkedin.png",
-    link: "https://www.linkedin.com/in/blen-nigussie-0b4443318",
+    link: "https://www.linkedin.com/in/blen-nigussie",
   },
   {
     name: "github",
